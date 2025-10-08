@@ -68,12 +68,12 @@ if place_meeting(x+3, y,objColisao){
 }
 // Com o objPlayer
 if place_meeting(x,y+ velocidade, objPlayer){
-	direcaoVertical = 1
+	direcaoVertical = -1
 }
 
 //Verificar colisão acima 
 if place_meeting (x,y - velocidade, objColisao){
-	direcaoVertical = -1 
+	direcaoVertical = 1 
 }
 
 //Começo da distruição dos blocos 
@@ -94,7 +94,86 @@ obj The object  to check for instaces of.
 
 Tradução:
 Função instance_place(z:valor real, obj:Id. do elemento do TileMap ou uma imagem do Asset. ou objeto , constante todos os objetos ou um vetor de objetos)retorno é o ID da instacia com esta função , você consegue checar uma posição para uma  
-
-
-
+	Com esta função, você consegue checar uma posição para um colisão com outra instancia -
+	ou todas as instancias de um objeto usando a marcará de colisão de uma instancia -
+	- desta compilação do código para checar
+	X A posição x para checar a instancia
+	Y A posição y para checar a instancia
+	obj O objeto para checar a instancia dele 
+	
+	Agora que sabemos usar tanto o place_meeting() quanto o instace_place(), agora vamois programar
+	a colisão com o objBloco, de dependendo de onde colidirmos, iremo spara a direção oposta
+	*/
+	
+	//Primeiro, checar onde aconteceu a colisão
+	//Colisão a esquerda
+	if place_meeting(x - velocidade, y, objBloco){
+		//Agora que sabemos que ouve uma colisão, iremos pegar o ID da instancia que colidimos	
+		//Vamos criar uma váriável e usar ela como referencia
+		blocoColidido = instance_place(x - velocidade, y, objBloco)
+		
+		/*
+		Agora que sabemos qual é o bloco, iremos destrui-lo, para isto, usaremos a função
+		instace_destroy()
+		Descrição:
+		function instance_destroy([id: Asset.GMObject OR Id. Instance OR Constant.All],-
+		- [execute_event_flag: Bool]) -> Undefined
+		You call this function whenever you wish to destroy an instance, -
+		- normally triggering a Destroy Event and also a Clean Up Event.
+		id The instance ID or object_index to destroy (optional, default is the calling instance)
+		execute_event_flag	Set to true or false to perform the destroy event or -
+		- not (optional, default is true)
+		
+		Tradução:
+		Função instance_destroy([id: Objeto or Id do objeto ou Constante todos os objetos], -
+		- [execute_event_flag: valor booleano]) retorno vazio ou indefinido
+		Você chama esta função quado desejar destruir uma instancia, normalmente resulta um evento de
+		Destruição e também um ebento de Limpeza
+		id O ID da instancia ou o index do objeto para destuir (opcional, pois o padrão é destuir a -
+		- instancia que chamou a função)
+		execute_event_flag Configura para verdadeiro ou falso para performar o evento de destruição -
+		- ou não (opcional, pois o padrão é verdadeiro)
+		
+		Ou seja, por isto não colocamos para destuir o objBloco direto, pois deste jeito,  iriamos -
+		- destruir todas as instancia do objBloco, agora, passando para ele a variável blocoCOlidido
+		destuiremos apenas este bloco
+		
+		)
+		*/
+		instance_destroy(blocoColidido)
+		
+		//E agora invertemos a direção
+		//Como estavamos na esquerda, agora irá para direita
+		direcaoHorizontal = 1
+	}
+	
+	//Colisão na direita
+	if place_meeting(x + velocidade,y, objBloco){
+		blocoColidido =  instance_place(x + velocidade, y, objBloco)
+		instance_destroy(blocoColidido)
+		direcaoHorizontal = - 1
+	}
+	
+	//Colisão encima
+	if place_meeting(x, y - velocidade, objBloco){
+		blocoColidido = instance_place(x, y - velocidade, objBloco)
+		instance_destroy(blocoColidido)
+		direcaoVertical = 1
+	}
+	
+	//Colisão embaixo
+	if place_meeting(x, y + velocidade, objBloco){
+		blocoColidido = instance_place(x, y + velocidade, objBloco)
+		instance_destroy(blocoColidido)
+		direcaoVertical = -1
+	}
+	
+	//Lembrando que o padrão está seguindo os dizeres na colisão a esquerda 
 }
+//No fim soma as direções em suas respectivas variáveis vezes
+//a velocidade
+
+x += direcaoHorizontal * velocidade
+y += direcaoVertical * velocidade
+
+

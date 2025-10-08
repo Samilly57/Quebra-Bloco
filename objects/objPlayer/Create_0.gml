@@ -9,7 +9,7 @@ Ela vai se chamar velocidade e vai rceber o valor de 3
 Pois quero que o player pixes por clique
 */
 
-velocidade = 3
+velocidade = 4.5
 
 /*
 Mas agora eu quero criar uma variavel que armazene -
